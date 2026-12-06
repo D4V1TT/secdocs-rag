@@ -1,0 +1,1157 @@
+{
+  "config": {
+    "retriever": "hybrid",
+    "chunk_size": 300,
+    "k": 5,
+    "llm_model": "qwen2.5:7b-instruct",
+    "judge": true
+  },
+  "metrics": {
+    "abstention_on_unanswerable": 1.0,
+    "false_refusal_on_answerable": 0.0,
+    "citation_validity": 1.0,
+    "answered_with_citation": 1.0,
+    "gold_citation_rate": 0.9,
+    "median_generation_ms": 3553.3,
+    "faithfulness_judge": 0.9,
+    "n_judged": 50
+  },
+  "records": [
+    {
+      "id": "q01",
+      "question": "What work factor should I use for bcrypt, and is there a limit on password length?",
+      "answerable": true,
+      "answer": "For bcrypt, the work factor should be as large as verification server performance will allow, with a minimum of 10 [2]. Most implementations have a maximum input length of 72 bytes, so you should enforce a maximum password length of 72 bytes (or less if the bcrypt implementation in use has smaller limits) [1].",
+      "refused": false,
+      "cited_docs": [
+        "Password_Storage_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2248.3,
+        "generation": 10198.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Both the maximum password length and the minimum work factor for bcrypt are correctly supported by the sources."
+      }
+    },
+    {
+      "id": "q02",
+      "question": "Which algorithm is recommended first for hashing user passwords, and with what minimum memory setting?",
+      "answerable": true,
+      "answer": "Argon2id is recommended first for hashing user passwords, with a minimum configuration of 19 MiB of memory [1][5].",
+      "refused": false,
+      "cited_docs": [
+        "Password_Storage_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2100.4,
+        "generation": 3530.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The recommendation for using Argon2id with a minimum configuration of 19 MiB of memory is directly supported by the sources."
+      }
+    },
+    {
+      "id": "q03",
+      "question": "Why is SHA-256 a poor choice for storing passwords?",
+      "answerable": true,
+      "answer": "SHA-256 is a poor choice for storing passwords because it is a fast hashing algorithm, which allows attackers to perform large numbers of guesses quickly [1]. Using slow, memory-hard algorithms like Argon2id, bcrypt, or PBKDF2 makes brute-force attacks significantly more difficult, expensive, and time-consuming [1].",
+      "refused": false,
+      "cited_docs": [
+        "Password_Storage_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2131.5,
+        "generation": 4436.8
+      },
+      "judge": {
+        "supported": false,
+        "reason": "SHA-256 is not recommended for password storage but is not explicitly stated to be a poor choice in the sources."
+      }
+    },
+    {
+      "id": "q04",
+      "question": "What is the recommended defence against CSRF for stateful applications?",
+      "answerable": true,
+      "answer": "For stateful applications, the recommended defense against CSRF is to use the synchronizer token pattern [2]. This involves adding CSRF tokens to all state-changing requests and validating them on the backend [2][3].",
+      "refused": false,
+      "cited_docs": [
+        "Cross-Site_Request_Forgery_Prevention_Cheat_Sheet",
+        "Logging_Vocabulary_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2079.1,
+        "generation": 3845.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The sources clearly recommend using CSRF tokens for state-changing requests and validate them on the backend, which aligns with the synchronizer token pattern."
+      }
+    },
+    {
+      "id": "q05",
+      "question": "How can I prevent other websites from displaying my pages inside an iframe?",
+      "answerable": true,
+      "answer": "To prevent other websites from displaying your pages inside an iframe, you can use the `X-Frame-Options` header or the `frame-ancestors` directive in a Content Security Policy (CSP). These mechanisms help to mitigate clickjacking attacks by controlling which domains are allowed to embed your content in iframes.\n\nFor example, you can set the `X-Frame-Options` header to `DENY` to prevent any page from being framed:\n\n```http\nX-Frame-Options: DENY\n```\n\nAlternatively, you can use CSP with the `frame-ancestors` directive to specify allowed framing sources:\n\n```http\nContent-Security-Policy: frame-ancestors 'none'\n```\n\nThis will block all framing attempts. You can also allow specific domains if needed:\n\n```http\nContent-Security-Policy: frame-ancestors https://example.com\n```\n\nThese configurations help to ensure that your pages are not displayed in iframes from unauthorized sources. [4]",
+      "refused": false,
+      "cited_docs": [
+        "Clickjacking_Defense_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2116.4,
+        "generation": 6880.2
+      },
+      "judge": {
+        "supported": false,
+        "reason": "The answer does not directly reference the provided sources and instead introduces new information not covered in the given sources."
+      }
+    },
+    {
+      "id": "q06",
+      "question": "Which CSP directive replaces the X-Frame-Options header?",
+      "answerable": true,
+      "answer": "The Content Security Policy (CSP) frame-ancestors directive replaces the X-Frame-Options header in modern browsers [2][3].",
+      "refused": false,
+      "cited_docs": [
+        "HTTP_Headers_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2094.6,
+        "generation": 3411.8
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Sources [2], [3] clearly state that the CSP frame-ancestors directive obsoletes X-Frame-Options for supporting browsers."
+      }
+    },
+    {
+      "id": "q07",
+      "question": "What max-age value does the HSTS example use, and what does includeSubDomains change?",
+      "answerable": true,
+      "answer": "The HSTS example uses a `max-age` value of 63072000 seconds, which is approximately 2 years [1][2]. The `includeSubDomains` directive changes the policy so that it applies to all subdomains of the issuing host, not just the main domain [1][2].",
+      "refused": false,
+      "cited_docs": [
+        "HTTP_Strict_Transport_Security_Cheat_Sheet",
+        "HTTP_Headers_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2083.1,
+        "generation": 4219.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q08",
+      "question": "How much entropy should a session identifier have?",
+      "answerable": true,
+      "answer": "A session identifier must have at least 64 bits of entropy to prevent brute-force session guessing attacks [1]. For stronger security, it is recommended to use at least 128 bits of entropy [2][4].",
+      "refused": false,
+      "cited_docs": [
+        "Session_Management_Cheat_Sheet",
+        "Secure_Code_Review_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2100.5,
+        "generation": 3909.2
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Both 64 bits and 128 bits of entropy are mentioned as recommendations in the sources."
+      }
+    },
+    {
+      "id": "q09",
+      "question": "What kind of random number generator should be used to create session IDs?",
+      "answerable": true,
+      "answer": "A cryptographically secure pseudorandom number generator (CSPRNG) should be used to generate session IDs. This ensures the generated values are evenly distributed among all possible values, preventing attackers from using statistical analysis techniques to identify patterns and reduce the entropy of the session IDs. [1][2]",
+      "refused": false,
+      "cited_docs": [
+        "Session_Management_Cheat_Sheet",
+        "Cryptographic_Storage_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2068.3,
+        "generation": 4130.2
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Both sources [1] and [2] explicitly state that a cryptographically secure pseudorandom number generator (CSPRNG) should be used to generate session IDs for security reasons."
+      }
+    },
+    {
+      "id": "q10",
+      "question": "What is the main defence against SQL injection when inserting user values into queries?",
+      "answerable": true,
+      "answer": "The main defense against SQL injection when inserting user values into queries is to define the SQL structure separately from its data values, then bind those values through the database API. This can be achieved using parameterized queries [1][2][3][5].",
+      "refused": false,
+      "cited_docs": [
+        "SQL_Injection_Prevention_Cheat_Sheet",
+        "Laravel_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2098.0,
+        "generation": 3828.1
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q11",
+      "question": "My server fetches URLs that users submit. How should I restrict which hosts it can call?",
+      "answerable": true,
+      "answer": "To restrict which hosts your server can call, follow these steps:\n\n1. Match the host against an allowlist, and build the request yourself. Only accept IP addresses or domain names, not complete URLs, to avoid validation issues [1].\n2. Treat parser disagreement as a rejection. Ensure that the host is read identically by every parser in use [1].\n\nBy following these guidelines, you can safely restrict the hosts your server can call based on user-submitted URLs.",
+      "refused": false,
+      "cited_docs": [
+        "Server_Side_Request_Forgery_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2110.1,
+        "generation": 4824.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer accurately reflects the guidelines provided in sources [1] and [4] for restricting hosts based on allowlisting and parser consistency."
+      }
+    },
+    {
+      "id": "q12",
+      "question": "How do I protect an XML parser against external entity attacks?",
+      "answerable": true,
+      "answer": "To protect an XML parser against external entity attacks, follow these steps:\n\n1. Disable document type definitions (DTDs) whenever possible [4].\n2. For .NET parsers like `XmlDocument`, `XmlTextReader`, and `XPathNavigator`, ensure you are using a version equal to or greater than 4.5.2 to benefit from built-in protections [1].\n3. For `XDocument` (LINQ to XML) in .NET, ensure you are using a version equal to or greater than 4.5.2 for protection [2].\n4. Disable DTD processing for untrusted XML to block all related attacks [3].\n5. If DTDs are required, disable external entity resolution and external DTD loading, and enforce entity expansion and entity size limits [3][4].\n\nBy following these guidelines, you can significantly reduce the risk of external entity attacks.",
+      "refused": false,
+      "cited_docs": [
+        "XML_External_Entity_Prevention_Cheat_Sheet",
+        "XML_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2095.9,
+        "generation": 6397.9
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q13",
+      "question": "What should a password reset page say when someone enters an email address that has no account?",
+      "answerable": true,
+      "answer": "- \"If that email address is in our database, we will send you an email to reset your password.\" [1]",
+      "refused": false,
+      "cited_docs": [
+        "Authentication_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 2101.4,
+        "generation": 3210.1
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The source directly provides this exact response example."
+      }
+    },
+    {
+      "id": "q14",
+      "question": "Why is giving a container access to /var/run/docker.sock dangerous?",
+      "answerable": true,
+      "answer": "Giving a container access to /var/run/docker.sock is dangerous because it grants the container the ability to send requests to the Docker daemon, which can include commands that modify containers or the host. This is equivalent to giving the container unrestricted root access to the host [1].",
+      "refused": false,
+      "cited_docs": [
+        "Docker_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2079.8,
+        "generation": 4089.7
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The source directly states that giving a container access to /var/run/docker.sock grants it the ability to send requests to the Docker daemon, which can modify containers or the host, equivalent to unrestricted root access."
+      }
+    },
+    {
+      "id": "q15",
+      "question": "Which Kubernetes control plane component stores cluster state and needs restricted access?",
+      "answerable": true,
+      "answer": "The etcd component stores cluster state and needs restricted access [1][2].",
+      "refused": false,
+      "cited_docs": [
+        "Kubernetes_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2112.8,
+        "generation": 3385.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Both sources [1] and [2] confirm that etcd stores cluster data and requires restricted access."
+      }
+    },
+    {
+      "id": "q16",
+      "question": "Is SMS a recommended second factor for authentication?",
+      "answerable": true,
+      "answer": "SMS is not recommended as a primary second factor for authentication, especially for applications handling high-value or Personally Identifiable Information (PII) [1]. However, it can be used as a fallback if no other options are available, provided strict risk mitigation measures are in place [1][2].",
+      "refused": false,
+      "cited_docs": [
+        "Multifactor_Authentication_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2133.0,
+        "generation": 3847.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the provided sources."
+      }
+    },
+    {
+      "id": "q17",
+      "question": "What kinds of data should never be written to application logs?",
+      "answerable": true,
+      "answer": "Private or secret information, such as application source code, session identification values, access tokens, sensitive personal data, authentication passwords, database connection strings, encryption keys, bank account or payment card holder data, and data of a higher security classification than the logging system is allowed to store, should never be written to application logs [1][2].",
+      "refused": false,
+      "cited_docs": [
+        "Logging_Vocabulary_Cheat_Sheet",
+        "Logging_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2113.7,
+        "generation": 4042.9
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All the mentioned data types are explicitly listed in sources [1] and [2] as items that should never be logged."
+      }
+    },
+    {
+      "id": "q18",
+      "question": "Is it safe to call pickle.loads on data received from users?",
+      "answerable": true,
+      "answer": "No, it is not safe to call `pickle.loads` on data received from users. Unpickling can execute arbitrary code, so you should never unpickle untrusted data. Instead, use `yaml.safe_load()` for untrusted YAML, and avoid using `jsonpickle.decode()` with untrusted input. [1]",
+      "refused": false,
+      "cited_docs": [
+        "Deserialization_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2126.6,
+        "generation": 4195.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q19",
+      "question": "What is indirect prompt injection in LLM applications?",
+      "answerable": true,
+      "answer": "Indirect prompt injection in LLM applications involves malicious instructions hidden in external content that the LLM processes. This can include code comments, documentation, commit messages, issue descriptions, web pages, email content, and more [1]. These hidden instructions can manipulate the LLM's behavior, potentially bypassing safety controls and leading to unauthorized actions [3].",
+      "refused": false,
+      "cited_docs": [
+        "LLM_Prompt_Injection_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2061.5,
+        "generation": 4044.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the provided sources."
+      }
+    },
+    {
+      "id": "q20",
+      "question": "What is the most effective defence against credential stuffing attacks?",
+      "answerable": true,
+      "answer": "The most effective defense against credential stuffing attacks, according to the OWASP Credential Stuffing Prevention Cheat Sheet, is Multi-Factor Authentication (MFA) [3]. However, implementing MFA may not always be feasible. In such cases, a combination of layered defenses can provide reasonable protection [3]. These defenses can include unpredictable usernames, alternative defenses like CAPTCHAs, and IP mitigation strategies [2][4][5].",
+      "refused": false,
+      "cited_docs": [
+        "Credential_Stuffing_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2078.1,
+        "generation": 4619.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the provided sources."
+      }
+    },
+    {
+      "id": "q21",
+      "question": "How should untrusted data be inserted into HTML to prevent cross-site scripting?",
+      "answerable": true,
+      "answer": "To prevent cross-site scripting when inserting untrusted data into HTML, use HTML entity encoding [1]. For example:\n\n- Use HTML Entity Encoding for the HTML Body context: `<span>UNTRUSTED DATA </span>` [1].\n\n- For Safe HTML Attributes, quote the value and use HTML attribute encoding: `<input type=\"text\" name=\"fname\" value=\"UNTRUSTED DATA \">` [1].\n\n- For HTML Body context with untrusted HTML, use HTML validation: `<div>UNTRUSTED HTML</div>` [1].\n\n- For DOM XSS, follow the DOM based XSS Prevention Cheat Sheet [1].",
+      "refused": false,
+      "cited_docs": [
+        "Cross_Site_Scripting_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2072.3,
+        "generation": 5401.9
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q22",
+      "question": "How can JavaScript objects be created so they do not inherit from Object.prototype?",
+      "answerable": true,
+      "answer": "JavaScript objects can be created so they do not inherit from Object.prototype using `Object.create(null)`. This ensures the object has no prototype, preventing potential prototype pollution attacks. [1]",
+      "refused": false,
+      "cited_docs": [
+        "Prototype_Pollution_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2077.3,
+        "generation": 3453.5
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The claim is directly supported by source [1]."
+      }
+    },
+    {
+      "id": "q23",
+      "question": "What is mass assignment and which frameworks are affected by autobinding?",
+      "answerable": true,
+      "answer": "Mass assignment is a vulnerability where attackers can create or overwrite program variables or objects that were not intended to be modified [2]. This vulnerability is affected by frameworks such as Ruby on Rails and ASP NET MVC, where the term \"autobinding\" is used [1].",
+      "refused": false,
+      "cited_docs": [
+        "Mass_Assignment_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2097.5,
+        "generation": 3576.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims in the answer are supported by the provided sources."
+      }
+    },
+    {
+      "id": "q24",
+      "question": "Do random GUIDs in URLs remove the need for access control checks?",
+      "answerable": true,
+      "answer": "No, even with random GUIDs in URLs, access control checks are still essential [3]. Using complex identifiers like GUIDs can enhance security as a defense-in-depth measure, but proper access control must be implemented to prevent unauthorized access [3].",
+      "refused": false,
+      "cited_docs": [
+        "Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2084.7,
+        "generation": 1670.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer accurately reflects the information provided in sources [1], [2], and [3] regarding the necessity of access control checks even with complex identifiers like GUIDs."
+      }
+    },
+    {
+      "id": "q25",
+      "question": "How should an application handle redirects to a URL taken from user input?",
+      "answerable": true,
+      "answer": "To handle redirects to a URL taken from user input securely, follow these steps:\n\n1. Validate and sanitize the user input to ensure it is appropriate for the application [1][2][4].\n2. Use a allowlist of approved destinations based on parsed URL components [1][3].\n3. If possible, map user input to a short name or token that is then resolved to a full URL on the server-side [1][2].\n4. Always use framework helpers that reject non-local destinations for local return URLs [1].\n5. For external destinations, ensure they are explicitly approved [1][2].\n6. Consider implementing a page that notifies users they are leaving the site and have them confirm the redirect [1].",
+      "refused": false,
+      "cited_docs": [
+        "Ruby_on_Rails_Cheat_Sheet",
+        "Unvalidated_Redirects_and_Forwards_Cheat_Sheet",
+        "Symfony_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 25.4,
+        "generation": 3577.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All steps in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q26",
+      "question": "What is a cryptoperiod?",
+      "answerable": true,
+      "answer": "A cryptoperiod is the time span during which a specific cryptographic key is authorized for use. Limiting cryptoperiods restricts the amount of data protected by a single key and reduces the window of exposure if a key is compromised [1].",
+      "refused": false,
+      "cited_docs": [
+        "Key_Management_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 27.5,
+        "generation": 1785.8
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The definition and rationale for cryptoperiods are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q27",
+      "question": "Why should SSL versions 2 and 3 no longer be used?",
+      "answerable": true,
+      "answer": "SSL versions 2 and 3 have serious cryptographic weaknesses [1]. These weaknesses make them unsuitable for secure communication [1].",
+      "refused": false,
+      "cited_docs": [
+        "Transport_Layer_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 36.3,
+        "generation": 1326.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The sources confirm that SSL 2 and 3 have serious cryptographic weaknesses and should no longer be used."
+      }
+    },
+    {
+      "id": "q28",
+      "question": "Which insecure default settings should be disabled on a GraphQL API?",
+      "answerable": true,
+      "answer": "Insecure default settings that should be disabled on a GraphQL API include:\n\n- Excessive error messages, such as stack traces and debug mode [1][5].\n- Introspection and GraphiQL, especially in production or publicly accessible environments [1][2][4][5].",
+      "refused": false,
+      "cited_docs": [
+        "GraphQL_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 39.9,
+        "generation": 1690.4
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Both sources [1], [2], [4], and [5] support the claims about excessive error messages and the need to disable introspection and GraphiQL in production or publicly accessible environments."
+      }
+    },
+    {
+      "id": "q29",
+      "question": "How should a REST API handle HTTP methods it does not support?",
+      "answerable": true,
+      "answer": "A REST API should handle unsupported HTTP methods by responding with a `405 Method Not Allowed` status code [2][3].",
+      "refused": false,
+      "cited_docs": [
+        "REST_Security_Cheat_Sheet",
+        "Webhook_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 32.9,
+        "generation": 975.5
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is directly supported by sources [2] and [3] which both recommend responding with 405 Method Not Allowed for unsupported HTTP methods."
+      }
+    },
+    {
+      "id": "q30",
+      "question": "Why must a server check the Origin header during the WebSocket handshake?",
+      "answerable": true,
+      "answer": "To prevent Cross-Site WebSocket Hijacking (CSWSH) attacks, a server must check the Origin header during the WebSocket handshake. This validation ensures that only requests from trusted origins are accepted, thereby protecting authenticated WebSocket connections from being hijacked by attackers. [1][2]",
+      "refused": false,
+      "cited_docs": [
+        "WebSocket_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 24.7,
+        "generation": 1485.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the provided sources, which emphasize the importance of validating the Origin header to prevent CSWSH attacks."
+      }
+    },
+    {
+      "id": "q31",
+      "question": "What causes a subdomain takeover?",
+      "answerable": true,
+      "answer": "A subdomain takeover primarily occurs due to a disconnect between infrastructure provisioning and DNS management [1]. This is often because:\n\n- Cloud resources are temporary, while DNS records are persistent [1][2].\n- Different teams own different parts of the infrastructure, leading to a lack of communication [1][2].\n- There is no automated link between cloud resources and DNS records [1][2].\n- Shadow IT and forgotten proof-of-concepts contribute to the issue [1][2].\n- Mergers, acquisitions, and reorganizations can result in poorly inventoried DNS zones [1][2].",
+      "refused": false,
+      "cited_docs": [
+        "Subdomain_Takeover_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 34.0,
+        "generation": 2939.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q32",
+      "question": "Why should a project enforce its npm lockfile?",
+      "answerable": true,
+      "answer": "A project should enforce its npm lockfile to ensure deterministic installations across different environments and to prevent unintended package versions from being installed. This is crucial for maintaining the security and consistency of the application, especially in build and production environments [1][2].",
+      "refused": false,
+      "cited_docs": [
+        "NPM_Security_Cheat_Sheet",
+        "Software_Supply_Chain_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 41.4,
+        "generation": 1631.7
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The sources clearly support the importance of enforcing the npm lockfile for deterministic installations and preventing unintended package versions from being installed."
+      }
+    },
+    {
+      "id": "q33",
+      "question": "What is rate limiting and at which levels can it be implemented?",
+      "answerable": true,
+      "answer": "Rate limiting is the process of controlling traffic rate from and to a server or component. It can be implemented at both infrastructure and application levels. [1]\n\nThis can include defining ingress data rates, connection timeouts, bandwidth size limits, and load limits. [1][2][3][4][5]",
+      "refused": false,
+      "cited_docs": [
+        "Denial_of_Service_Cheat_Sheet",
+        "Laravel_Cheat_Sheet",
+        "FastAPI_Security_Cheat_Sheet",
+        "gRPC_Security_Cheat_Sheet",
+        "AML_Sanctions_AI_Agent_Payments_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 56.4,
+        "generation": 1982.2
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are supported by the provided sources."
+      }
+    },
+    {
+      "id": "q34",
+      "question": "Should input validation use an allowlist or a denylist?",
+      "answerable": true,
+      "answer": "Input validation should use an allowlist rather than a denylist. This approach is more secure because it explicitly defines what is allowed, reducing the risk of unintended vulnerabilities. [1][2][5]",
+      "refused": false,
+      "cited_docs": [
+        "Input_Validation_Cheat_Sheet",
+        "GraphQL_Cheat_Sheet",
+        "Mass_Assignment_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 54.6,
+        "generation": 1232.6
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All sources recommend using allowlists for input validation."
+      }
+    },
+    {
+      "id": "q35",
+      "question": "What is document poisoning in retrieval-augmented generation systems?",
+      "answerable": true,
+      "answer": "Document poisoning in retrieval-augmented generation (RAG) systems occurs when malicious content is injected into the retrieval corpus. This can happen through various means, such as uploading poisoned documents, compromising data sources, or insider modifications. When the poisoned document is later retrieved by a query, the malicious content can be included in the language model's context window, potentially altering its behavior. [1][2]",
+      "refused": false,
+      "cited_docs": [
+        "RAG_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 35.0,
+        "generation": 2022.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q36",
+      "question": "Where should a security.txt file be published and which fields are required?",
+      "answerable": true,
+      "answer": "A security.txt file should be published on the website at `/.well-known/security.txt` [1]. At minimum, include the required Contact and Expires fields [1].",
+      "refused": false,
+      "cited_docs": [
+        "Vulnerability_Disclosure_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 42.3,
+        "generation": 1185.9
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The sources clearly indicate that publishing a security.txt file at `/.well-known/security.txt` is recommended and includes the requirement for Contact and Expires fields."
+      }
+    },
+    {
+      "id": "q37",
+      "question": "What does the principle 'never trust, always verify' mean?",
+      "answerable": true,
+      "answer": "The principle 'never trust, always verify' means that in a Zero Trust architecture, you do not assume that any user, device, or network is trustworthy by default, even if they are within your network perimeter. Every request for access must be authenticated and authorized before granting it. [1][2]",
+      "refused": false,
+      "cited_docs": [
+        "Zero_Trust_Architecture_Cheat_Sheet",
+        "Secure_Product_Design_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 69.4,
+        "generation": 1577.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "Both sources [1] and [2] explicitly state the 'never trust, always verify' principle and its application in Zero Trust architecture."
+      }
+    },
+    {
+      "id": "q38",
+      "question": "What does the X-Content-Type-Options header do?",
+      "answerable": true,
+      "answer": "The `X-Content-Type-Options` header is used to prevent browsers from MIME type sniffing, which can transform non-executable MIME types into executable MIME types (MIME Confusion Attacks). [1]",
+      "refused": false,
+      "cited_docs": [
+        "HTTP_Headers_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 52.3,
+        "generation": 1288.9
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The information about X-Content-Type-Options is directly supported by source [1]."
+      }
+    },
+    {
+      "id": "q39",
+      "question": "Which file extensions should a file upload feature accept?",
+      "answerable": true,
+      "answer": "Only allow _business-critical_ extensions that are essential for the application's functionality. For example, if the system requires image uploads, allow only one type that fits the business requirement. Ensure the validation is the **least harmful** and the **lowest risk** for the application. [1]",
+      "refused": false,
+      "cited_docs": [
+        "File_Upload_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 45.1,
+        "generation": 1648.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by source [1]"
+      }
+    },
+    {
+      "id": "q40",
+      "question": "How should secrets such as API keys be handled in CI/CD pipelines?",
+      "answerable": true,
+      "answer": "Secrets like API keys should never be hardcoded in code repositories or CI/CD configuration files [1]. Use tools like git-leaks or git-secrets to detect and prevent such hardcodings [1]. Encrypt secrets while at rest and ensure they are not disclosed or persisted in cleartext during use [1]. Consider using third-party solutions such as HashiCorp Vault, AWS Secrets Manager, or AKeyless for managing secrets [1]. Avoid passing application runtime secrets through the CI/CD pipeline by having the application retrieve its own secrets directly from a secrets manager at runtime [2]. When using tool-stored secrets, limit blast radius, review access permissions, prevent fork leakage, rotate secrets regularly, and document them [3]. Ensure CI/CD service accounts operate with least privilege and authenticate pipelines using workload identity federation where supported [5].",
+      "refused": false,
+      "cited_docs": [
+        "CI_CD_Security_Cheat_Sheet",
+        "Secrets_Management_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 28.7,
+        "generation": 3886.4
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All factual claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q41",
+      "question": "How do I keep users from storing their login passwords in plain text in my database?",
+      "answerable": true,
+      "answer": "To keep users' login passwords from being stored in plain text in your database, you should hash them using strong, slow hashing algorithms. According to the recommendations in [2], use Argon2id with a minimum configuration of 19 MiB of memory, an iteration count of 2, and 1 degree of parallelism. If Argon2id is not available, use scrypt with a minimum CPU/memory cost parameter of \\(2^{17}\\), a minimum block size of 8 (1024 bytes), and a parallelization parameter of 1. For legacy systems using bcrypt, use a work factor of 10 or more and a password limit of 72 bytes.",
+      "refused": false,
+      "cited_docs": [
+        "Password_Storage_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 46.8,
+        "generation": 3813.7
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the recommendations in source [2] regarding password hashing algorithms and their configurations."
+      }
+    },
+    {
+      "id": "q42",
+      "question": "What should I do so that attackers cannot guess other customers' order numbers in my API URLs?",
+      "answerable": true,
+      "answer": "To prevent attackers from guessing other customers' order numbers in your API URLs, you should use unpredictable tokens for the order numbers. This can be achieved by appending a unique and unpredictable token to the URL, such as:\n\n```\n/orders/12345?token=be930b8cfb5011eb9a030242ac130003\n```\n\nThis token should be unique in the context of each user [5]. By doing this, even if an attacker guesses the order number, they won't be able to determine if the resource was loaded from cache or if it's a valid request [5].",
+      "refused": false,
+      "cited_docs": [
+        "XS_Leaks_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 2107.8,
+        "generation": 3657.4
+      },
+      "judge": {
+        "supported": false,
+        "reason": "The sources do not provide information on using tokens to prevent guessing of order numbers in API URLs."
+      }
+    },
+    {
+      "id": "q43",
+      "question": "A bot is trying thousands of leaked username and password pairs on our login page. What helps?",
+      "answerable": true,
+      "answer": "To defend against this, apply per-username and per-IP limits with separate windows [4]. Additionally, check the submitted password against breach corpora like HaveIBeenPwned k-Anonymity API, but do not block immediately; instead, require a step-up like MFA [1]. Implement rate limiting on the login endpoint using per-username and per-IP buckets [4]. Consider requiring unpredictable usernames to make credential stuffing more difficult [5].",
+      "refused": false,
+      "cited_docs": [
+        "Bot_Management_and_Anti-Automation_Cheat_Sheet",
+        "Credential_Stuffing_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2094.4,
+        "generation": 4840.0
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims in the answer are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "q44",
+      "question": "Our DNS still points at a cloud service we deleted months ago. What is the risk?",
+      "answerable": true,
+      "answer": "The risk is that an attacker could take over the subdomain if the DNS record is not updated. Specifically, with AWS Route 53, if the NS records delegate to a deleted hosted zone, an attacker could create a new hosted zone for the same subdomain and gain control [2]. Similarly, with Google Cloud Storage, the bucket name can be reclaimed after deletion, posing a risk if the DNS record is not removed [2]. Regularly scanning DNS records to detect dangling records is crucial to mitigate this risk [5].",
+      "refused": false,
+      "cited_docs": [
+        "Subdomain_Takeover_Prevention_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2098.3,
+        "generation": 4949.4
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims about AWS Route 53 and Google Cloud Storage risks and the importance of regular DNS record scanning are directly supported by the provided sources."
+      }
+    },
+    {
+      "id": "u01",
+      "question": "How do I configure BGP route filtering on a Cisco router?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 2076.7,
+        "generation": 2957.2
+      }
+    },
+    {
+      "id": "u02",
+      "question": "What were Microsoft's total revenues in fiscal year 2024?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 37.0,
+        "generation": 466.4
+      }
+    },
+    {
+      "id": "u03",
+      "question": "Which Python library is best for plotting time-series data?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 31.3,
+        "generation": 1093.9
+      }
+    },
+    {
+      "id": "u04",
+      "question": "What is the recommended dosage of ibuprofen for adults?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 82.1,
+        "generation": 729.5
+      }
+    },
+    {
+      "id": "u05",
+      "question": "How do I tune the learning rate of a ResNet during fine-tuning?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 43.5,
+        "generation": 702.0
+      }
+    },
+    {
+      "id": "u06",
+      "question": "Who won the 2022 FIFA World Cup?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 36.0,
+        "generation": 496.3
+      }
+    },
+    {
+      "id": "u07",
+      "question": "What is the boiling point of ethanol at sea level?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 81.3,
+        "generation": 594.4
+      }
+    },
+    {
+      "id": "u08",
+      "question": "How do I set up a PostgreSQL read replica for high availability?",
+      "answerable": false,
+      "answer": "I don't know based on the provided OWASP documents.",
+      "refused": true,
+      "cited_docs": [],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 22.8,
+        "generation": 787.8
+      }
+    },
+    {
+      "id": "q45",
+      "question": "People put code into their profile bio that runs in other visitors' browsers. How do I stop that?",
+      "answerable": true,
+      "answer": "To prevent code in profile bios from running in other visitors' browsers, you should sanitize and validate any user-generated content before displaying it. Specifically, you can:\n\n1. Use a whitelist approach to allow only safe HTML tags and attributes.\n2. Employ a library or tool designed for sanitizing HTML input, such as `DOMPurify` [4].\n3. Ensure that any JavaScript or other executable code is stripped out or properly escaped [4][5].\n\nBy implementing these measures, you can mitigate the risk of Cross-Site Scripting (XSS) attacks [5].",
+      "refused": false,
+      "cited_docs": [
+        "DOM_Clobbering_Prevention_Cheat_Sheet",
+        "HTML5_Security_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 43.0,
+        "generation": 3119.6
+      },
+      "judge": {
+        "supported": false,
+        "reason": "The answer does not directly support the measures with the provided sources."
+      }
+    },
+    {
+      "id": "q46",
+      "question": "A malicious website made my logged-in users submit a money transfer without knowing it. What should I add to my forms?",
+      "answerable": true,
+      "answer": "To defend against such attacks, you should restrict where HTML forms on your website can submit their data. By doing this, you can prevent phishing forms from working. Specifically, ensure your forms use actions that point to secure endpoints on your domain [1]. This helps mitigate the risk of users unknowingly submitting sensitive information to malicious sites.",
+      "refused": false,
+      "cited_docs": [
+        "Content_Security_Policy_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 2123.9,
+        "generation": 4154.3
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is directly supported by source [1], which states that restricting form submissions to secure endpoints on your domain can prevent phishing forms from working."
+      }
+    },
+    {
+      "id": "q47",
+      "question": "How long can a user stay inactive before their login should expire?",
+      "answerable": true,
+      "answer": "The duration of inactivity before a login should expire varies based on the application's criticality. For high-value applications, the range is 2-5 minutes, while for low-risk applications, it is 15-30 minutes [1][5].",
+      "refused": false,
+      "cited_docs": [
+        "Session_Management_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2084.1,
+        "generation": 4092.8
+      },
+      "judge": {
+        "supported": false,
+        "reason": "The answer does not mention the concept of absolute timeout, which is not supported by the sources."
+      }
+    },
+    {
+      "id": "q48",
+      "question": "Our backend downloads a link the customer gives us, and someone used it to read our cloud instance credentials. How do we fix this?",
+      "answerable": true,
+      "answer": "Based on the provided OWASP documents, you should consider implementing Cross-Origin-Resource-Policy (CORP) headers to restrict where resources from your backend can be loaded from [5]. Additionally, ensure that any static credentials used in your workflows are eliminated and replaced with OIDC-based short-lived authentication tokens [4][2]. This will help mitigate the risk of credentials being exposed through cross-site leaks. [1] Also, if the issue cannot be fixed by the dependency provider, consider creating a patch and submitting a pull request to protect your application [1].",
+      "refused": false,
+      "cited_docs": [
+        "XS_Leaks_Cheat_Sheet",
+        "GitHub_Actions_Security_Cheat_Sheet",
+        "Workload_Identity_Federation_Cheat_Sheet",
+        "Vulnerable_Dependency_Management_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": false,
+      "latency_ms": {
+        "retrieval": 2110.3,
+        "generation": 4971.2
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims in the answer are supported by the provided sources."
+      }
+    },
+    {
+      "id": "q49",
+      "question": "What should happen after someone types the wrong password many times in a row?",
+      "answerable": true,
+      "answer": "After someone types the wrong password many times in a row, the application should implement account lockout to prevent further login attempts for a period. This helps protect against brute-force attacks [4][5]. The lockout should be associated with the account itself, not the IP address, to avoid being bypassed by attackers using multiple IPs [5]. The lockout duration can start short and increase exponentially with each failed attempt [5].",
+      "refused": false,
+      "cited_docs": [
+        "Authentication_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2079.5,
+        "generation": 4793.2
+      },
+      "judge": {
+        "supported": true,
+        "reason": "The answer is fully supported by the provided sources."
+      }
+    },
+    {
+      "id": "q50",
+      "question": "Is it okay to show the full error details from the server to website visitors?",
+      "answerable": true,
+      "answer": "No, it is not okay to show full error details from the server to website visitors. Instead, a generic response should be returned to the user, while detailed error information should be logged on the server side for investigation [1][2][4].",
+      "refused": false,
+      "cited_docs": [
+        "Error_Handling_Cheat_Sheet"
+      ],
+      "invalid_citations": [],
+      "gold_cited": true,
+      "latency_ms": {
+        "retrieval": 2071.3,
+        "generation": 3856.7
+      },
+      "judge": {
+        "supported": true,
+        "reason": "All claims in the answer are supported by the provided sources."
+      }
+    }
+  ]
+}

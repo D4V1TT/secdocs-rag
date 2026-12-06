@@ -1,0 +1,58 @@
+{"id": "q01", "question": "What work factor should I use for bcrypt, and is there a limit on password length?", "gold_docs": ["Password_Storage_Cheat_Sheet"], "answerable": true}
+{"id": "q02", "question": "Which algorithm is recommended first for hashing user passwords, and with what minimum memory setting?", "gold_docs": ["Password_Storage_Cheat_Sheet"], "answerable": true}
+{"id": "q03", "question": "Why is SHA-256 a poor choice for storing passwords?", "gold_docs": ["Password_Storage_Cheat_Sheet"], "answerable": true}
+{"id": "q04", "question": "What is the recommended defence against CSRF for stateful applications?", "gold_docs": ["Cross-Site_Request_Forgery_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q05", "question": "How can I prevent other websites from displaying my pages inside an iframe?", "gold_docs": ["Clickjacking_Defense_Cheat_Sheet", "Content_Security_Policy_Cheat_Sheet", "HTTP_Headers_Cheat_Sheet"], "answerable": true}
+{"id": "q06", "question": "Which CSP directive replaces the X-Frame-Options header?", "gold_docs": ["Content_Security_Policy_Cheat_Sheet", "Clickjacking_Defense_Cheat_Sheet", "HTTP_Headers_Cheat_Sheet"], "answerable": true}
+{"id": "q07", "question": "What max-age value does the HSTS example use, and what does includeSubDomains change?", "gold_docs": ["HTTP_Strict_Transport_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q08", "question": "How much entropy should a session identifier have?", "gold_docs": ["Session_Management_Cheat_Sheet"], "answerable": true}
+{"id": "q09", "question": "What kind of random number generator should be used to create session IDs?", "gold_docs": ["Session_Management_Cheat_Sheet"], "answerable": true}
+{"id": "q10", "question": "What is the main defence against SQL injection when inserting user values into queries?", "gold_docs": ["SQL_Injection_Prevention_Cheat_Sheet", "Query_Parameterization_Cheat_Sheet", "Injection_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q11", "question": "My server fetches URLs that users submit. How should I restrict which hosts it can call?", "gold_docs": ["Server_Side_Request_Forgery_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q12", "question": "How do I protect an XML parser against external entity attacks?", "gold_docs": ["XML_External_Entity_Prevention_Cheat_Sheet", "XML_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q13", "question": "What should a password reset page say when someone enters an email address that has no account?", "gold_docs": ["Forgot_Password_Cheat_Sheet"], "answerable": true}
+{"id": "q14", "question": "Why is giving a container access to /var/run/docker.sock dangerous?", "gold_docs": ["Docker_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q15", "question": "Which Kubernetes control plane component stores cluster state and needs restricted access?", "gold_docs": ["Kubernetes_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q16", "question": "Is SMS a recommended second factor for authentication?", "gold_docs": ["Multifactor_Authentication_Cheat_Sheet"], "answerable": true}
+{"id": "q17", "question": "What kinds of data should never be written to application logs?", "gold_docs": ["Logging_Cheat_Sheet", "Logging_Vocabulary_Cheat_Sheet"], "answerable": true}
+{"id": "q18", "question": "Is it safe to call pickle.loads on data received from users?", "gold_docs": ["Deserialization_Cheat_Sheet"], "answerable": true}
+{"id": "q19", "question": "What is indirect prompt injection in LLM applications?", "gold_docs": ["LLM_Prompt_Injection_Prevention_Cheat_Sheet", "AI_Agent_Security_Cheat_Sheet", "RAG_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q20", "question": "What is the most effective defence against credential stuffing attacks?", "gold_docs": ["Credential_Stuffing_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q21", "question": "How should untrusted data be inserted into HTML to prevent cross-site scripting?", "gold_docs": ["Cross_Site_Scripting_Prevention_Cheat_Sheet", "DOM_based_XSS_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q22", "question": "How can JavaScript objects be created so they do not inherit from Object.prototype?", "gold_docs": ["Prototype_Pollution_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q23", "question": "What is mass assignment and which frameworks are affected by autobinding?", "gold_docs": ["Mass_Assignment_Cheat_Sheet"], "answerable": true}
+{"id": "q24", "question": "Do random GUIDs in URLs remove the need for access control checks?", "gold_docs": ["Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q25", "question": "How should an application handle redirects to a URL taken from user input?", "gold_docs": ["Unvalidated_Redirects_and_Forwards_Cheat_Sheet"], "answerable": true}
+{"id": "q26", "question": "What is a cryptoperiod?", "gold_docs": ["Key_Management_Cheat_Sheet"], "answerable": true}
+{"id": "q27", "question": "Why should SSL versions 2 and 3 no longer be used?", "gold_docs": ["Transport_Layer_Security_Cheat_Sheet", "Transport_Layer_Protection_Cheat_Sheet"], "answerable": true}
+{"id": "q28", "question": "Which insecure default settings should be disabled on a GraphQL API?", "gold_docs": ["GraphQL_Cheat_Sheet"], "answerable": true}
+{"id": "q29", "question": "How should a REST API handle HTTP methods it does not support?", "gold_docs": ["REST_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q30", "question": "Why must a server check the Origin header during the WebSocket handshake?", "gold_docs": ["WebSocket_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q31", "question": "What causes a subdomain takeover?", "gold_docs": ["Subdomain_Takeover_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q32", "question": "Why should a project enforce its npm lockfile?", "gold_docs": ["NPM_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q33", "question": "What is rate limiting and at which levels can it be implemented?", "gold_docs": ["Denial_of_Service_Cheat_Sheet"], "answerable": true}
+{"id": "q34", "question": "Should input validation use an allowlist or a denylist?", "gold_docs": ["Input_Validation_Cheat_Sheet"], "answerable": true}
+{"id": "q35", "question": "What is document poisoning in retrieval-augmented generation systems?", "gold_docs": ["RAG_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q36", "question": "Where should a security.txt file be published and which fields are required?", "gold_docs": ["Vulnerability_Disclosure_Cheat_Sheet"], "answerable": true}
+{"id": "q37", "question": "What does the principle 'never trust, always verify' mean?", "gold_docs": ["Zero_Trust_Architecture_Cheat_Sheet"], "answerable": true}
+{"id": "q38", "question": "What does the X-Content-Type-Options header do?", "gold_docs": ["HTTP_Headers_Cheat_Sheet"], "answerable": true}
+{"id": "q39", "question": "Which file extensions should a file upload feature accept?", "gold_docs": ["File_Upload_Cheat_Sheet"], "answerable": true}
+{"id": "q40", "question": "How should secrets such as API keys be handled in CI/CD pipelines?", "gold_docs": ["CI_CD_Security_Cheat_Sheet", "Secrets_Management_Cheat_Sheet", "GitHub_Actions_Security_Cheat_Sheet"], "answerable": true}
+{"id": "q41", "question": "How do I keep users from storing their login passwords in plain text in my database?", "gold_docs": ["Password_Storage_Cheat_Sheet"], "answerable": true}
+{"id": "q42", "question": "What should I do so that attackers cannot guess other customers' order numbers in my API URLs?", "gold_docs": ["Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet", "Authorization_Cheat_Sheet"], "answerable": true}
+{"id": "q43", "question": "A bot is trying thousands of leaked username and password pairs on our login page. What helps?", "gold_docs": ["Credential_Stuffing_Prevention_Cheat_Sheet", "Bot_Management_and_Anti-Automation_Cheat_Sheet"], "answerable": true}
+{"id": "q44", "question": "Our DNS still points at a cloud service we deleted months ago. What is the risk?", "gold_docs": ["Subdomain_Takeover_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "u01", "question": "How do I configure BGP route filtering on a Cisco router?", "gold_docs": [], "answerable": false}
+{"id": "u02", "question": "What were Microsoft's total revenues in fiscal year 2024?", "gold_docs": [], "answerable": false}
+{"id": "u03", "question": "Which Python library is best for plotting time-series data?", "gold_docs": [], "answerable": false}
+{"id": "u04", "question": "What is the recommended dosage of ibuprofen for adults?", "gold_docs": [], "answerable": false}
+{"id": "u05", "question": "How do I tune the learning rate of a ResNet during fine-tuning?", "gold_docs": [], "answerable": false}
+{"id": "u06", "question": "Who won the 2022 FIFA World Cup?", "gold_docs": [], "answerable": false}
+{"id": "u07", "question": "What is the boiling point of ethanol at sea level?", "gold_docs": [], "answerable": false}
+{"id": "u08", "question": "How do I set up a PostgreSQL read replica for high availability?", "gold_docs": [], "answerable": false}
+{"id": "q45", "question": "People put code into their profile bio that runs in other visitors' browsers. How do I stop that?", "gold_docs": ["Cross_Site_Scripting_Prevention_Cheat_Sheet", "DOM_based_XSS_Prevention_Cheat_Sheet", "XSS_Filter_Evasion_Cheat_Sheet"], "answerable": true}
+{"id": "q46", "question": "A malicious website made my logged-in users submit a money transfer without knowing it. What should I add to my forms?", "gold_docs": ["Cross-Site_Request_Forgery_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q47", "question": "How long can a user stay inactive before their login should expire?", "gold_docs": ["Session_Management_Cheat_Sheet"], "answerable": true}
+{"id": "q48", "question": "Our backend downloads a link the customer gives us, and someone used it to read our cloud instance credentials. How do we fix this?", "gold_docs": ["Server_Side_Request_Forgery_Prevention_Cheat_Sheet"], "answerable": true}
+{"id": "q49", "question": "What should happen after someone types the wrong password many times in a row?", "gold_docs": ["Authentication_Cheat_Sheet"], "answerable": true}
+{"id": "q50", "question": "Is it okay to show the full error details from the server to website visitors?", "gold_docs": ["Error_Handling_Cheat_Sheet"], "answerable": true}
